@@ -1,0 +1,4 @@
+import {NextResponse} from 'next/server';
+function store(){if(!globalThis.__taskpilotTasks)globalThis.__taskpilotTasks=[];return globalThis.__taskpilotTasks;}
+export async function PATCH(request,{params}){try{const updates=await request.json();const items=store();const index=items.findIndex(t=>t.id===params.id);if(index<0)return NextResponse.json({error:'Task not found.'},{status:404});items[index]={...items[index],...updates,id:params.id};return NextResponse.json({task:items[index]});}catch{return NextResponse.json({error:'Invalid update.'},{status:400});}}
+export async function DELETE(request,{params}){const items=store();const index=items.findIndex(t=>t.id===params.id);if(index<0)return NextResponse.json({error:'Task not found.'},{status:404});items.splice(index,1);return NextResponse.json({deleted:params.id});}
